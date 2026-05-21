@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -33,3 +34,12 @@ def get_product(product_id: int):
         )
 
     return {"product_id": product_id}
+
+class User(BaseModel):
+    name: str
+    email: str
+    age: int
+
+@app.post("/register")
+def register(user: User):
+    return user
